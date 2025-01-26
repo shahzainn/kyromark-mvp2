@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Cog, BookOpen, LineChart, Clock, BookCheck, Brain, LogOut } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { BookOpen, Clock, BookCheck, Brain, LogOut } from "lucide-react";
 
 import { AppSidebar } from "@/components/app-sidebar"
 
@@ -38,9 +38,9 @@ import {
 export default function HubPage() {
   const router = useRouter();
 
-  const handleNavigation = (path: string) => {
-    router.push(path);
-  };
+//   const handleNavigation = (path: string) => {
+//     router.push(path);
+//   };
 
   const handleStartTask = (taskName: string) => {
     // Handle starting the task
