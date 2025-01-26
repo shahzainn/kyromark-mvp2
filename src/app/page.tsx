@@ -140,8 +140,19 @@ export default function Home() {
         <div className="flex flex-col gap-4 p-6 md:p-10">
           <div className="flex-1 flex items-center justify-center">
             <div className="max-w-lg">
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Revise like it&apos;s 2025, not 2010.
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 relative">
+                <span className="absolute animate-[flipOut_6s_linear_infinite]">
+                  Revise like it's 2025, not 2010.
+                </span>
+                <span className="absolute animate-[flipIn_6s_linear_infinite_2s] opacity-0">
+                  Study smarter, not harder.
+                </span>
+                <span className="absolute animate-[flipIn_6s_linear_infinite_4s] opacity-0">
+                  Level up your revision game.
+                </span>
+                <span className="invisible">
+                  Placeholder for height
+                </span>
               </h1>
               <p className="text-xl text-muted-foreground mb-10">
                 Use KyroMark&apos;s state of the art AI model to act as your personal 24/7 examiner and teacher.

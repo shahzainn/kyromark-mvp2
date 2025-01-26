@@ -21,6 +21,7 @@ export default function SignUpPage() {
     event.preventDefault();
     const passwordValidation = passwordSchema.safeParse(password);
 
+
     if (!passwordValidation.success) {
       setErrors({ password: passwordValidation.error.errors[0].message });
       return;

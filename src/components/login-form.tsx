@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 
 export function LoginForm({
   className,
@@ -11,12 +12,14 @@ export function LoginForm({
 }: React.ComponentPropsWithoutRef<"form">) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-
+  const router = useRouter()
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault()
     // Simulate login logic
     const isLogged = email === "test@example.com" && password === "password"
-    console.log(JSON.stringify({ logged: isLogged }))
+    if(isLogged){
+        router.push('/hub')
+    }
   }
 
   return (
