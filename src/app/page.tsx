@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Card, CardContent } from "@/components/ui/card"
-import { Lightbulb, BarChart3, BookOpen, Brain, Target, Clock, Users, Shield, Zap } from "lucide-react"
+import { BookOpen, Brain, Target, Clock, Users, Zap } from "lucide-react"
 
 const testimonials = [
   {
@@ -92,10 +92,10 @@ export default function Home() {
           <div className="flex flex-1 items-center justify-center">
             <div className="max-w-lg">
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Revise like it's 2025, not 2010.
+                Revise like it&apos;s 2025, not 2010.
               </h1>
               <p className="text-xl text-muted-foreground mb-10">
-                Use KyroMark's state of the art AI model to act as your personal 24/7 examiner and teacher.
+                Use KyroMark&apos;s state of the art AI model to act as your personal 24/7 examiner and teacher.
               </p>
               <div className="grid grid-cols-3 gap-4 mb-8">
                 <div className="text-center">
@@ -343,7 +343,7 @@ export default function Home() {
                 <div className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-primary rounded-full"></div>
                 <div className="mr-[calc(50%+3rem)] pr-12 text-right relative">
                   <h3 className="text-2xl font-bold mb-4">2023</h3>
-                  <p className="text-xl text-muted-foreground leading-relaxed">Project "PaperGPT" was born, leveraging the new ChatGPT models to provide basic input and output for exam questions. Shahzain began working on a new model for "KyroMark", to provide instant marking for exam questions. Early testing showed promising results in accuracy and student engagement.</p>
+                  <p className="text-xl text-muted-foreground leading-relaxed">Project &ldquo;PaperGPT&rdquo; was born, leveraging the new ChatGPT models to provide basic input and output for exam questions. Shahzain began working on a new model for &ldquo;KyroMark&rdquo;, to provide instant marking for exam questions. Early testing showed promising results in accuracy and student engagement.</p>
                 </div>
               </div>
 
@@ -351,7 +351,7 @@ export default function Home() {
                 <div className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-primary rounded-full"></div>
                 <div className="ml-[calc(50%+3rem)] pl-12 relative">
                   <h3 className="text-2xl font-bold mb-4">2024</h3>
-                  <p className="text-xl text-muted-foreground leading-relaxed">KyroMark 1.1 was launched, providing instant marking for exam questions. It was a success within Shahzain's school and provided huge value to students and teachers alike, with 7 subjects and thousands of questions being answered weekly. The platform's AI model achieved a remarkable 97% accuracy rate.</p>
+                  <p className="text-xl text-muted-foreground leading-relaxed">KyroMark 1.1 was launched, providing instant marking for exam questions. It was a success within Shahzain&apos;s school and provided huge value to students and teachers alike, with 7 subjects and thousands of questions being answered weekly. The platform&apos;s AI model achieved a remarkable 97% accuracy rate.</p>
                 </div>
               </div>
 
@@ -371,7 +371,7 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <h2 className="text-4xl font-bold text-center mb-6">Frequently Asked Questions</h2>
             <p className="text-xl text-muted-foreground text-center mb-16 max-w-3xl mx-auto">
-              Got questions? We've got answers. If you can't find what you're looking for, feel free to contact our support team.
+              Got questions? We&apos;ve got answers. If you can&apos;t find what you&apos;re looking for, feel free to contact our support team.
             </p>
             <div className="max-w-4xl mx-auto">
               <Accordion type="single" collapsible className="space-y-4">
@@ -384,11 +384,11 @@ export default function Home() {
                 <AccordionItem value="item-2" className="border rounded-lg p-2">
                   <AccordionTrigger className="text-xl font-semibold px-4">Which subjects does KyroMark support?</AccordionTrigger>
                   <AccordionContent className="text-lg px-4 pb-4 text-muted-foreground">
-                    KyroMark currently supports 7 core subjects with thousands of exam questions. Our coverage includes Mathematics, Sciences (Biology, Chemistry, Physics), English, and more. We're continuously expanding our question bank and subject offerings to provide comprehensive coverage across the curriculum, with new subjects added regularly based on user demand.
+                    KyroMark currently supports 7 core subjects with thousands of exam questions. Our coverage includes Mathematics, Sciences (Biology, Chemistry, Physics), English, and more. We&apos;re continuously expanding our question bank and subject offerings to provide comprehensive coverage across the curriculum, with new subjects added regularly based on user demand.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-3" className="border rounded-lg p-2">
-                  <AccordionTrigger className="text-xl font-semibold px-4">How accurate is KyroMark's marking?</AccordionTrigger>
+                  <AccordionTrigger className="text-xl font-semibold px-4">How accurate is KyroMark&apos;s marking?</AccordionTrigger>
                   <AccordionContent className="text-lg px-4 pb-4 text-muted-foreground">
                     Our AI marking system maintains a remarkable 97%+ accuracy rate when compared to human examiners. We constantly train and refine our model using real exam responses and examiner feedback to ensure high-quality, consistent marking. Each answer is analyzed using sophisticated algorithms that understand context, terminology, and exam board requirements.
                   </AccordionContent>
