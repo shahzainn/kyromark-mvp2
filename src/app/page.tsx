@@ -75,13 +75,70 @@ export default function Home() {
 
   return (
     <div className="min-h-screen scroll-smooth">
-      <div className="grid min-h-svh lg:grid-cols-2">
-        <div className="flex flex-col gap-4 p-6 md:p-10">
-          <div className="flex items-center gap-2">
+      <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+        <div className="container flex h-16 items-center justify-between px-8">
+          <div className="flex items-center gap-2 ml-4">
             <Image src="/logo.svg" alt="KyroMark Logo" width={120} height={32} priority />
           </div>
-          
-          <div className="flex flex-1 items-center justify-center">
+          <div className="flex items-center gap-4 mr-8">
+            <a 
+              href="/login"
+              className="hidden md:inline-flex items-center justify-center rounded-md text-sm font-medium transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:bg-gray-100 hover:text-gray-900 px-4 py-2"
+            >
+              Log in
+            </a>
+            <a
+              href="/sign-up" 
+              className="hidden md:inline-flex items-center justify-center rounded-md bg-[rgb(59,130,246)] px-4 py-2 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:bg-[rgb(59,130,246)]/90"
+            >
+              Sign up
+            </a>
+            <div className="relative md:hidden">
+              <button 
+                onClick={() => {
+                  const menu = document.getElementById('mobile-menu');
+                  menu?.classList.toggle('hidden');
+                }}
+                className="rounded-md p-2 transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:bg-gray-100"
+              >
+                <svg 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  width="24" 
+                  height="24" 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round"
+                >
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+              </button>
+              <div id="mobile-menu" className="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2">
+                <a 
+                  href="/login"
+                  className="block px-4 py-2 text-sm text-gray-700 transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:bg-gray-100"
+                >
+                  Log in
+                </a>
+                <a
+                  href="/sign-up" 
+                  className="block px-4 py-2 text-sm text-gray-700 transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:bg-gray-100"
+                >
+                  Sign up
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="grid min-h-svh lg:grid-cols-2">
+        <div className="flex flex-col gap-4 p-6 md:p-10">
+          <div className="flex-1 flex items-center justify-center">
             <div className="max-w-lg">
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Revise like it&apos;s 2025, not 2010.
@@ -104,10 +161,10 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex gap-4">
-                <a href="/sign-up" className="bg-[rgb(59,130,246)] text-white px-6 py-3 rounded-md hover:bg-[rgb(59,130,246)]/90 transition-colors">
+                <a href="/sign-up" className="bg-[rgb(59,130,246)] text-white px-6 py-3 rounded-md hover:bg-[rgb(59,130,246)]/90 transition-all duration-300 hover:scale-105 hover:-translate-y-1">
                   Start Free Trial
                 </a>
-                <a href="#features" className="border border-gray-300 px-6 py-3 rounded-md hover:bg-gray-50 transition-colors">
+                <a href="#features" className="border border-gray-300 px-6 py-3 rounded-md hover:bg-gray-50 transition-all duration-300 hover:scale-105 hover:-translate-y-1">
                   Learn More
                 </a>
               </div>
@@ -212,7 +269,7 @@ export default function Home() {
             </div>
             
             <div className="text-center mt-16">
-              <a href="/sign-up" className="inline-block bg-primary text-primary-foreground px-12 py-4 rounded-md hover:bg-primary/90 transition-colors text-lg font-semibold">
+              <a href="/sign-up" className="inline-block bg-[rgb(59,130,246)] px-12 py-4 rounded-md text-white text-lg font-semibold transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:bg-[rgb(59,130,246)]/90">
                 Start Learning Smarter
               </a>
             </div>
@@ -414,7 +471,7 @@ export default function Home() {
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
               Join thousands of students who are already studying smarter with KyroMark.
             </p>
-            <a href="/sign-up" className="inline-block bg-[rgb(59,130,246)] text-white px-8 py-3 rounded-md hover:bg-[rgb(59,130,246)]/90 transition-colors">
+            <a href="/sign-up" className="inline-block bg-[rgb(59,130,246)] text-white px-8 py-3 rounded-md hover:bg-[rgb(59,130,246)]/90 transition-all duration-300 hover:scale-105 hover:-translate-y-1">
               Get Started For Free
             </a>
           </div>
