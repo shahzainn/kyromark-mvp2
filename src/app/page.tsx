@@ -39,17 +39,9 @@ const testimonials = [
 ];
 
 export default function Home() {
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [questions, setQuestions] = useState(152891);
   const [users, setUsers] = useState(12467);
   const [accuracy, setAccuracy] = useState(97.2);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = "smooth";
