@@ -1,9 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { BookOpen, Clock, BookCheck, Brain, LogOut } from "lucide-react";
+import { supabase } from "@/lib/supabaseClient";
 
 import { AppSidebar } from "@/components/app-sidebar"
 
@@ -35,20 +37,72 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 
-export default function HubPage() {
+interface TaskProps {
+  title: string;
+  description: string;
+  dueDate: string;
+}
+
+const Task = ({ title, description, dueDate }: TaskProps) => {
   const router = useRouter();
 
-//   const handleNavigation = (path: string) => {
-//     router.push(path);
-//   };
-
-  const handleStartTask = (taskName: string) => {
-    // Handle starting the task
-    console.log(`Starting task: ${taskName}`);
-    router.push('/study-session');
+  const handleStartTask = () => {
+    router.push('/revise');
   };
 
-  const handleSignOut = () => {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <div className="flex items-center justify-between rounded-lg border p-3 md:p-4 cursor-pointer hover:bg-slate-50">
+          <div className="flex items-center gap-3 md:gap-4">
+            <BookOpen className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
+            <div>
+              <p className="text-sm md:text-base font-medium">{title}</p>
+              <p className="text-xs md:text-sm text-muted-foreground">{description}</p>
+            </div>
+          </div>
+          <span className="text-xs md:text-sm text-muted-foreground">{dueDate}</span>
+        </div>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Start {title}?</DialogTitle>
+          <DialogDescription>
+            Would you like to start working on this task now? This will begin your revision session.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter className="flex gap-2">
+          <DialogClose asChild>
+            <Button variant="outline" className="flex-1 sm:flex-none">Cancel</Button>
+          </DialogClose>
+          <Button onClick={handleStartTask} className="flex-1 sm:flex-none">Start Now</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default function HubPage() {
+  const router = useRouter();
+  const [userEmail, setUserEmail] = useState<string>("");
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      
+      if (error || !session) {
+        router.push('/login');
+        return;
+      }
+      
+      setUserEmail(session.user.email || "");
+    };
+
+    checkAuth();
+  }, [router]);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
     router.push('/');
   };
 
@@ -70,7 +124,7 @@ export default function HubPage() {
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
                 <BreadcrumbLink href="#">
-                  shahzainarshad06@gmail.com
+                  {userEmail}
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
@@ -144,27 +198,11 @@ export default function HubPage() {
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-base md:text-lg font-semibold">Recent Activity</h2>
             </div>
-            <div className="space-y-3 md:space-y-4">
-              <div className="flex items-center justify-between rounded-lg border p-3 md:p-4">
-                <div className="flex items-center gap-3 md:gap-4">
-                  <BookOpen className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
-                  <div>
-                    <p className="text-sm md:text-base font-medium">Mathematics Practice Test</p>
-                    <p className="text-xs md:text-sm text-muted-foreground">Completed with 85% score</p>
-                  </div>
-                </div>
-                <span className="text-xs md:text-sm text-muted-foreground">2 hours ago</span>
-              </div>
-              <div className="flex items-center justify-between rounded-lg border p-3 md:p-4">
-                <div className="flex items-center gap-3 md:gap-4">
-                  <BookOpen className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
-                  <div>
-                    <p className="text-sm md:text-base font-medium">Physics Study Session</p>
-                    <p className="text-xs md:text-sm text-muted-foreground">Studied for 1.5 hours</p>
-                  </div>
-                </div>
-                <span className="text-xs md:text-sm text-muted-foreground">5 hours ago</span>
-              </div>
+            <div className="flex flex-col items-center justify-center h-32 gap-2">
+              <p className="text-muted-foreground text-sm text-center">No activity yet</p>
+              <Button variant="link" onClick={() => router.push('/materials/library')} className="text-sm">
+                Go to My Subjects to get started
+              </Button>
             </div>
           </Card>
 
@@ -172,64 +210,8 @@ export default function HubPage() {
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-base md:text-lg font-semibold">Pending Tasks</h2>
             </div>
-            <div className="space-y-3 md:space-y-4">
-              <Dialog>
-                <DialogTrigger asChild>
-                  <div className="flex items-center justify-between rounded-lg border p-3 md:p-4 cursor-pointer hover:bg-slate-50">
-                    <div className="flex items-center gap-3 md:gap-4">
-                      <BookOpen className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
-                      <div>
-                        <p className="text-sm md:text-base font-medium">Chemistry Quiz</p>
-                        <p className="text-xs md:text-sm text-muted-foreground">Assigned by Mrs. Smith</p>
-                      </div>
-                    </div>
-                    <span className="text-xs md:text-sm text-muted-foreground">Due Tomorrow</span>
-                  </div>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-[425px]">
-                  <DialogHeader>
-                    <DialogTitle>Start Chemistry Quiz?</DialogTitle>
-                    <DialogDescription>
-                      Would you like to start working on this task now? This will begin your study session.
-                    </DialogDescription>
-                  </DialogHeader>
-                  <DialogFooter className="flex gap-2">
-                    <DialogClose asChild>
-                        <Button variant="outline" className="flex-1 sm:flex-none">Cancel</Button>
-                    </DialogClose>
-                    <Button onClick={() => handleStartTask('Chemistry Quiz')} className="flex-1 sm:flex-none">Start Now</Button>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
-
-              <Dialog>
-                <DialogTrigger asChild>
-                  <div className="flex items-center justify-between rounded-lg border p-3 md:p-4 cursor-pointer hover:bg-slate-50">
-                    <div className="flex items-center gap-3 md:gap-4">
-                      <BookOpen className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
-                      <div>
-                        <p className="text-sm md:text-base font-medium">Biology Review</p>
-                        <p className="text-xs md:text-sm text-muted-foreground">From your study plan</p>
-                      </div>
-                    </div>
-                    <span className="text-xs md:text-sm text-muted-foreground">Due in 2 days</span>
-                  </div>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-[425px]">
-                  <DialogHeader>
-                    <DialogTitle>Start Biology Review?</DialogTitle>
-                    <DialogDescription>
-                      Would you like to start working on this task now? This will begin your study session.
-                    </DialogDescription>
-                  </DialogHeader>
-                  <DialogFooter className="flex gap-2">
-                    <DialogClose asChild>
-                        <Button variant="outline" className="flex-1 sm:flex-none">Cancel</Button>
-                    </DialogClose>
-                    <Button onClick={() => handleStartTask('Biology Review')} className="flex-1 sm:flex-none">Start Now</Button>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
+            <div className="flex items-center justify-center h-32 text-muted-foreground text-sm italic">
+              Just sitting here gathering dust...
             </div>
           </Card>
         </div>

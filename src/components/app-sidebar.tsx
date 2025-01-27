@@ -24,59 +24,54 @@ const data = {
     },
     {
       title: "Study Materials",
-      url: "/materials",
+      url: "/hub",
       items: [
         {
           title: "My Subjects",
           url: "/materials/library",
         },
-        {
-          title: "Past Papers",
-          url: "/materials/flashcards",
-          isActive: true,
-        },
-        {
-          title: "Practice Tests",
-          url: "/materials/tests",
-        },
-        {
-          title: "Chat with Tutor",
-          url: "/materials/groups",
-        },
+        // {
+        //   title: "Practice Papers",
+        //   url: "/materials/tests",
+        // },
+        // {
+        //   title: "Chat with Tutor",
+        //   url: "/materials/tutor",
+        // },
       ],
     },
-    {
-      title: "Progress Tracking",
-      url: "/progress",
-      items: [
-        {
-          title: "Performance",
-          url: "/progress/performance",
-        },
-        {
-          title: "Study History",
-          url: "/progress/history",
-        },
-      ],
-    },
-    {
-      title: "Settings",
-      url: "/settings",
-      items: [
-        {
-          title: "Profile",
-          url: "/settings/profile",
-        },
-        {
-          title: "Preferences",
-          url: "/settings/preferences",
-        },
-        {
-          title: "Contact Support",
-          url: "/support/contact",
-        },
-      ],
-    },
+    // {
+    //   title: "Progress Tracking",
+    //   url: "/progress",
+    //   items: [
+    //     {
+    //       title: "Performance",
+    //       url: "/progress/performance",
+    //     },
+    //     {
+    //       title: "Study History",
+    //       url: "/progress/history",
+    //     },
+    //   ],
+    // },
+    // {
+    //   title: "Settings",
+    //   url: "/settings",
+    //   items: [
+    //     {
+    //       title: "Profile",
+    //       url: "/settings/profile",
+    //     },
+    //     {
+    //       title: "Preferences",
+    //       url: "/settings/preferences",
+    //     },
+    //     {
+    //       title: "Contact Support",
+    //       url: "/support/contact",
+    //     },
+    //   ],
+    // },
   ],
 }
 
@@ -87,7 +82,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <a href="#" className="flex justify-center">
+              <a href="/hub" className="flex justify-center">
                 <Image
                   src="/logo.svg"
                   alt="KyroMark Logo"
@@ -114,7 +109,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <SidebarMenuSub className="ml-0 border-l-0 px-1.5">
                     {item.items.map((item) => (
                       <SidebarMenuSubItem key={item.title}>
-                        <SidebarMenuSubButton asChild isActive={item.isActive}>
+                        <SidebarMenuSubButton asChild>
                           <a href={item.url}>{item.title}</a>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
