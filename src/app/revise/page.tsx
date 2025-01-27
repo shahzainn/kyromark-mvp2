@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,7 +28,7 @@ type FeedbackResponse = {
   feedback: string;
 };
 
-export default function RevisePage() {
+function ReviseContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [questions, setQuestions] = useState<Array<{question: string, marks: number}>>([]);
@@ -326,5 +326,13 @@ export default function RevisePage() {
         </div>
       </SidebarInset>
     </SidebarProvider>
+  );
+}
+
+export default function RevisePage() {
+  return (
+    <Suspense>
+      <ReviseContent />
+    </Suspense>
   );
 }
