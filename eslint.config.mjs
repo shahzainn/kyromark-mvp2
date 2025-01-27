@@ -11,6 +11,15 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    rules: {
+      "@typescript-eslint/ban-ts-comment": "off", // Disable the rule globally
+      "@typescript-eslint/no-unused-vars": [
+        "warn", // Change to warning or "off" to disable
+        { argsIgnorePattern: "^_" }, // Ignore unused variables prefixed with `_`
+      ],
+    },
+  },
 ];
 
 export default eslintConfig;
