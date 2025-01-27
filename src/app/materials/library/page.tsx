@@ -336,7 +336,7 @@ export default function MySubjectsPage() {
                       <DialogHeader>
                         <DialogTitle>Begin Your Journey</DialogTitle>
                         <DialogDescription>
-                          You've selected {selectedLevel} {selectedSubject} ({selectedBoard}) - {topic}. Ready to start learning?
+                          You&apos;ve selected {selectedLevel} {selectedSubject} ({selectedBoard}) - {topic}. Ready to start learning?
                         </DialogDescription>
                       </DialogHeader>
                       <DialogFooter className="flex gap-2">
