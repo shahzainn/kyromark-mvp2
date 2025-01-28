@@ -34,7 +34,7 @@ interface PaperInfo {
   level: string;
 }
 
-export default function PaperPage({
+export default async function PaperPage({
   params,
   searchParams,
 }: {
