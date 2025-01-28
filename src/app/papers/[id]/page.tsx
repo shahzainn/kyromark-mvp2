@@ -60,10 +60,10 @@ export default function PaperPage({ params }: { params: { id: string } }) {
           year,
           season,
           paper_number,
-          subject_offerings (
-            subjects(name),
-            exam_boards(name),
-            education_levels(name)
+          subject_offering_id (
+            education_level_id (name),
+            subject_id (name),
+            exam_board_id (name)
           )
         `)
         .eq('id', paperId)
@@ -74,13 +74,21 @@ export default function PaperPage({ params }: { params: { id: string } }) {
         return;
       }
 
+      if (!paperData?.subject_offering_id) {
+        console.error('No subject offering data found');
+        return;
+      }
+
       setPaperInfo({
         year: paperData.year,
         season: paperData.season,
         paper_number: paperData.paper_number,
-        subject: paperData.subject_offerings[0].subjects[0].name,
-        board: paperData.subject_offerings[0].exam_boards[0].name,
-        level: paperData.subject_offerings[0].education_levels[0].name
+        // @ts-ignore
+        subject: paperData.subject_offering_id.subject_id.name,
+        // @ts-ignore
+        board: paperData.subject_offering_id.exam_board_id.name,
+        // @ts-ignore
+        level: paperData.subject_offering_id.education_level_id.name
       });
 
       // Fetch questions
@@ -102,13 +110,18 @@ export default function PaperPage({ params }: { params: { id: string } }) {
         return;
       }
 
+      if (!questionData) {
+        console.error('No question data found');
+        return;
+      }
+
       setQuestions(questionData.map(q => ({
         id: q.id,
         question_number: q.question_number,
         // @ts-ignore
-        question: q.questions.question,
+        question: q.questions?.question || '',
         // @ts-ignore
-        marks: q.questions.marks
+        marks: q.questions?.marks || 0
       })));
 
       setLoading(false);

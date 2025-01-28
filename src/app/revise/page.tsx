@@ -65,12 +65,19 @@ function ReviseContent() {
       const level = searchParams.get('level');
       const subject = searchParams.get('subject');
       const board = searchParams.get('board');
+      const topic = searchParams.get('topic');
+
+      if (!subject || !board || !topic) {
+        console.error('Missing required parameters');
+        router.push('/hub');
+        return;
+      }
 
       // First get the topic ID
       const { data: topicData, error: topicError } = await supabase
         .from('topics')
         .select('id')
-        .eq('name', searchParams.get('topic'))
+        .eq('name', topic)
         .single();
 
       if (topicError) {
@@ -85,8 +92,6 @@ function ReviseContent() {
         .eq('exam_board', board)
         .eq('topic_id', topicData.id);
 
-        console.log(data);
-
       if (error) {
         console.error('Error fetching questions:', error);
         return;
@@ -98,7 +103,7 @@ function ReviseContent() {
     };
 
     fetchQuestions();
-  }, [searchParams]);
+  }, [searchParams, router]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -127,11 +132,15 @@ function ReviseContent() {
         user_id: (await supabase.auth.getUser()).data.user?.id,
         subject: searchParams.get('subject'),
         topic: searchParams.get('topic'),
+        board: searchParams.get('board'),
         total_score: sessionScores.totalScore,
         total_marks: sessionScores.totalMarks,
         performance_rating: performanceRating,
         is_redo: searchParams.get('isRedo') === 'true',
-        parent_session_id: searchParams.get('isRedo') === 'true' ? parseInt(searchParams.get('parentSessionId') || '0') : null
+        parent_session_id: searchParams.get('isRedo') === 'true' && searchParams.get('parentSessionId') 
+        // @ts-ignore
+          ? parseInt(searchParams.get('parentSessionId'))
+          : null
       });
 
     if (error) {

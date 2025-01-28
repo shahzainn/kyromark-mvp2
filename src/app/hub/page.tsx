@@ -46,6 +46,7 @@ interface TaskProps {
 interface ActivityItem {
   subject: string;
   topic: string;
+  board: string;
   total_score: number;
   total_marks: number;
   performance_rating: string;
@@ -139,7 +140,8 @@ export default function HubPage() {
           parent_session:parent_session_id(
             total_score,
             total_marks
-          )
+          ),
+          board
         `)
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
@@ -346,6 +348,7 @@ export default function HubPage() {
                                 const searchParams = new URLSearchParams({
                                   subject: activity.subject,
                                   topic: activity.topic,
+                                  board: activity.board,
                                   isRedo: 'true'
                                 });
                                 router.push(`/revise?${searchParams.toString()}`);

@@ -121,20 +121,35 @@ export default function PastPapersPage() {
         return;
       }
 
-      const { data: subjectOffering } = await supabase
+      const { data: subjectOfferings, error: offeringError } = await supabase
         .from('subject_offerings')
-        .select('id')
-        .eq('education_levels.name', selectedLevel)
-        .eq('subjects.name', selectedSubject)
-        .eq('exam_boards.name', selectedBoard)
-        .single();
+        .select(`
+          id,
+          education_level_id:education_levels!inner(name),
+          subject_id:subjects!inner(name),
+          exam_board_id:exam_boards!inner(name)
+        `)
+        .eq('education_level_id.name', selectedLevel)
+        .eq('subject_id.name', selectedSubject)
+        .eq('exam_board_id.name', selectedBoard)
+        .eq('is_active', true);
 
-      if (!subjectOffering) {
-        console.error('Subject offering not found');
+      if (offeringError) {
+        console.error('Error fetching subject offering:', offeringError);
         return;
       }
 
-      const { data, error } = await supabase
+      if (!subjectOfferings || subjectOfferings.length === 0) {
+        console.error('Subject offering not found');
+        setPapers([]);
+        return;
+      }
+
+      // Debug log to see what offering we're using
+      console.log('Selected offering:', subjectOfferings[0]);
+
+      // Get papers for this specific subject offering
+      const { data: paperData, error } = await supabase
         .from('past_papers')
         .select(`
           id,
@@ -142,20 +157,21 @@ export default function PastPapersPage() {
           year,
           season,
           total_marks,
-          subject_offering_id:subject_offering_id(
-            education_level_id:education_level_id(name),
-            subject_id:subject_id(name),
-            exam_board_id:exam_board_id(name)
-          )
+          subject_offering_id
         `)
-        .eq('subject_offering_id', subjectOffering.id);
+        .eq('subject_offering_id', subjectOfferings[0].id)
+        .order('year', { ascending: false })
+        .order('season');
+
+      // Debug log to see what papers we're getting
+      console.log('Fetched papers:', paperData);
 
       if (error) {
         console.error('Error fetching papers:', error);
         return;
       }
-      // @ts-ignore
-      setPapers(data || []);
+
+      setPapers(paperData || []);
     };
 
     fetchPapers();
