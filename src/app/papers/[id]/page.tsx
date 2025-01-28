@@ -34,14 +34,13 @@ interface PaperInfo {
   level: string;
 }
 
-interface PageProps {
-  params: {
-    id: string;
-  };
-  searchParams: { [key: string]: string | string[] | undefined };
-}
-
-export default function PaperPage({ params }: PageProps) {
+export default function PaperPage({
+  params,
+  searchParams,
+}: {
+  params: { id: string };
+  searchParams?: { [key: string]: string | string[] | undefined };
+}) {
   const router = useRouter();
   const paperId = params.id;
   const [questions, setQuestions] = useState<PaperQuestion[]>([]);
