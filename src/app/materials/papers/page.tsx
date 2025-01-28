@@ -121,6 +121,19 @@ export default function PastPapersPage() {
         return;
       }
 
+      const { data: subjectOffering } = await supabase
+        .from('subject_offerings')
+        .select('id')
+        .eq('education_levels.name', selectedLevel)
+        .eq('subjects.name', selectedSubject)
+        .eq('exam_boards.name', selectedBoard)
+        .single();
+
+      if (!subjectOffering) {
+        console.error('Subject offering not found');
+        return;
+      }
+
       const { data, error } = await supabase
         .from('past_papers')
         .select(`
@@ -135,9 +148,7 @@ export default function PastPapersPage() {
             exam_board_id:exam_board_id(name)
           )
         `)
-        .eq('subject_offering_id.education_level_id.name', selectedLevel)
-        .eq('subject_offering_id.subject_id.name', selectedSubject)
-        .eq('subject_offering_id.exam_board_id.name', selectedBoard);
+        .eq('subject_offering_id', subjectOffering.id);
 
       if (error) {
         console.error('Error fetching papers:', error);
