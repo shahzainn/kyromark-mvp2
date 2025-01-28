@@ -35,14 +35,13 @@ interface PaperInfo {
 }
 
 interface PageProps {
-  params: {
-    id: string;
-  };
+  params: Promise<{ id: string }>;
 }
 
-export default function PaperPage({ params }: PageProps) {
+export default async function PaperPage({ params }: PageProps) {
+  const resolvedParams = await params;
   const router = useRouter();
-  const paperId = params.id;
+  const paperId = resolvedParams.id;
   const [questions, setQuestions] = useState<PaperQuestion[]>([]);
   const [paperInfo, setPaperInfo] = useState<PaperInfo | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -326,4 +325,4 @@ export default function PaperPage({ params }: PageProps) {
       </SidebarInset>
     </SidebarProvider>
   );
-} 
+}
