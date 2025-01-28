@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -34,10 +34,15 @@ interface PaperInfo {
   level: string;
 }
 
-export default function PaperPage({ params }: { params: { id: string } }) {
+interface PageProps {
+  params: {
+    id: string;
+  };
+}
+
+export default function PaperPage({ params }: PageProps) {
   const router = useRouter();
-  // @ts-ignore
-  const paperId = use(params).id;
+  const paperId = params.id;
   const [questions, setQuestions] = useState<PaperQuestion[]>([]);
   const [paperInfo, setPaperInfo] = useState<PaperInfo | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
