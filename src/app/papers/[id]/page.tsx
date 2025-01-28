@@ -1,7 +1,7 @@
 import PaperPageClient from "@/app/papers/[id]/client"
 
 interface PageProps {
-    params: { id: string };
+    params: Promise<{ id: string }>;
 }
 
 export default async function PaperPage({ params }: PageProps) {
