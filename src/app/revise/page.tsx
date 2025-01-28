@@ -38,6 +38,11 @@ function ReviseContent() {
   const [loading, setLoading] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [sessionScores, setSessionScores] = useState({
+    totalScore: 0,
+    totalMarks: 0,
+    questionsAttempted: 0
+  });
 
   useEffect(() => {
     const checkUser = async () => {
@@ -100,6 +105,40 @@ function ReviseContent() {
     router.push('/sign-in');
   };
 
+  const calculatePerformanceRating = (score: number, total: number): string => {
+    const percentage = (score / total) * 100;
+    if (percentage < 40) return 'Poor';
+    if (percentage < 60) return 'Average';
+    if (percentage < 80) return 'Good';
+    return 'Excellent';
+  };
+
+  const saveSession = async () => {
+    if (sessionScores.questionsAttempted === 0) return;
+
+    const performanceRating = calculatePerformanceRating(
+      sessionScores.totalScore,
+      sessionScores.totalMarks
+    );
+
+    const { error } = await supabase
+      .from('revision_sessions')
+      .insert({
+        user_id: (await supabase.auth.getUser()).data.user?.id,
+        subject: searchParams.get('subject'),
+        topic: searchParams.get('topic'),
+        total_score: sessionScores.totalScore,
+        total_marks: sessionScores.totalMarks,
+        performance_rating: performanceRating,
+        is_redo: searchParams.get('isRedo') === 'true',
+        parent_session_id: searchParams.get('isRedo') === 'true' ? parseInt(searchParams.get('parentSessionId') || '0') : null
+      });
+
+    if (error) {
+      console.error('Error storing session:', error);
+    }
+  };
+
   const handleSubmitResponse = async () => {
     setLoading(true);
     setHasSubmitted(true);
@@ -126,6 +165,13 @@ function ReviseContent() {
 
       const feedbackData: FeedbackResponse = await response.json();
       
+      // Update session scores
+      setSessionScores(prev => ({
+        totalScore: prev.totalScore + feedbackData.score,
+        totalMarks: prev.totalMarks + questions[currentQuestionIndex].marks,
+        questionsAttempted: prev.questionsAttempted + 1
+      }));
+
       setFeedback({
         score: feedbackData.score,
         text: feedbackData.feedback,
@@ -146,6 +192,11 @@ function ReviseContent() {
     setUserResponse("");
     setHasSubmitted(false);
     setCurrentQuestionIndex((prevIndex) => (prevIndex + 1) % questions.length);
+  };
+
+  const handleFinishRevision = async () => {
+    await saveSession();
+    router.push('/hub');
   };
 
   if (questions.length === 0) {
@@ -312,10 +363,15 @@ function ReviseContent() {
                         Next Question
                       </Button>
                       <Button
-                        onClick={() => router.push('/hub')}
-                        className="bg-green-600 text-white hover:bg-green-700"
+                        onClick={handleFinishRevision}
+                        className={`text-white ${
+                          sessionScores.questionsAttempted > 0 && 
+                          calculatePerformanceRating(sessionScores.totalScore, sessionScores.totalMarks) === 'Poor'
+                            ? 'bg-red-600 hover:bg-red-700'
+                            : 'bg-green-600 hover:bg-green-700'
+                        }`}
                       >
-                        Finish Revision
+                        Finish Revision {sessionScores.questionsAttempted > 0 && `(${sessionScores.totalScore}/${sessionScores.totalMarks})`}
                       </Button>
                     </div>
                   )}

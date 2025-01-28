@@ -146,18 +146,18 @@ export default function Home() {
               <p className="text-xl text-muted-foreground mb-10">
                 Use KyroMark&apos;s state of the art AI model to act as your personal 24/7 examiner and teacher.
               </p>
-              <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-3 gap-2 md:gap-4 mb-8">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">{questions.toLocaleString()}</div>
-                  <div className="text-sm text-muted-foreground">Questions Asked</div>
+                  <div className="text-xl md:text-3xl font-bold text-blue-600">{questions.toLocaleString()}</div>
+                  <div className="text-xs md:text-sm text-muted-foreground">Questions Asked</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">{users.toLocaleString()}</div>
-                  <div className="text-sm text-muted-foreground">Active Users</div>
+                  <div className="text-xl md:text-3xl font-bold text-blue-600">{users.toLocaleString()}</div>
+                  <div className="text-xs md:text-sm text-muted-foreground">Active Users</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">{accuracy.toFixed(1)}%</div>
-                  <div className="text-sm text-muted-foreground">AI Accuracy</div>
+                  <div className="text-xl md:text-3xl font-bold text-blue-600">{accuracy.toFixed(1)}%</div>
+                  <div className="text-xs md:text-sm text-muted-foreground">AI Accuracy</div>
                 </div>
               </div>
               <div className="flex gap-4">

@@ -9,39 +9,44 @@ export async function POST(req: Request) {
   try {
     const { question, maxMarks, studentResponse, level, subject, board } = await req.json();
 
-    const prompt = `You are marking a ${level} ${subject} exam response. You must be strict and accurate.
+    const prompt = `You are marking a ${level} ${subject} exam response as a teacher. 
 
 Question: ${question}
 Maximum Marks: ${maxMarks}
 Student's Response: ${studentResponse}
 
-FIRST: Check if response is a non-answer. Return score 0 if the response:
-- Is empty, blank, or only whitespace
-- Contains only punctuation/special characters
-- Is a variant of "idk", "don't know", "?", ".", "-", "tbd", "pass"
-- Is random characters/keyboard mashing
-- Contains only emojis
-- Only repeats the question
-- Is clearly a joke/non-serious attempt
-
-If it's a non-answer, return:
+STEP 1 - Non-Answer Check
+For blank/non-serious responses, return:
 {
   "score": 0,
-  "feedback": "No attempt at answering the question."
+  "feedback": "No valid response provided."
 }
 
-THEN: For valid attempts, marking must be:
-1. Based ONLY on demonstrated technical understanding
-2. Scaled appropriately to max marks (more depth needed for higher mark questions)
-3. Zero marks for ANY technically incorrect statements
-4. Partial marks ONLY when specific correct points are made
-5. No marks for vague/generic statements without technical detail
+STEP 2 - Technical Assessment
+Marking criteria:
+1. Award marks only for demonstrated technical knowledge
+2. Scale requirements to maximum marks:
+   • 1-2 marks: Key technical point
+   • 3-4 marks: Multiple technical points
+   • 5+ marks: Comprehensive explanation
+3. Zero marks for incorrect technical statements
+4. Partial marks for specific correct points
+5. No marks for vague statements without technical detail
 
 Return:
 {
   "score": number,  // Whole numbers only
-  "feedback": string  // 1-2 clear sentences pointing out major issues/omissions
-}`;
+  "feedback": string  // Brief note highlighting key missing/incorrect points
+}
+
+Feedback style:
+- Concise and direct
+- Focus on technical points missing/needed
+- Professional tone appropriate for exam marking
+- 1-2 short sentences maximum
+
+Example feedback:
+"Good outline of basic concepts. Include detail on [specific technical element] to improve."`;
 
     const completion = await openai.chat.completions.create({
       model: "gpt-3.5-turbo",

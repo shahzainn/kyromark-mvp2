@@ -30,10 +30,10 @@ const data = {
           title: "My Subjects",
           url: "/materials/library",
         },
-        // {
-        //   title: "Practice Papers",
-        //   url: "/materials/tests",
-        // },
+        {
+          title: "Practice Papers",
+          url: "/materials/papers",
+        },
         // {
         //   title: "Chat with Tutor",
         //   url: "/materials/tutor",
