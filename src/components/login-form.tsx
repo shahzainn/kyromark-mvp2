@@ -18,37 +18,10 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<"form">) {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [showError, setShowError] = useState(false)
-  const router = useRouter()
-
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault()
-    const { error: authError } = await supabase.auth.signInWithPassword({ email, password })
-    if (authError) {
-      setError(authError.message)
-      setShowError(true)
-    } else {
-      router.push('/hub')
-    }
-  }
 
   return (
     <>
-      <Dialog open={showError} onOpenChange={setShowError}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Login Error</DialogTitle>
-            <DialogDescription>
-              {error}
-            </DialogDescription>
-          </DialogHeader>
-        </DialogContent>
-      </Dialog>
-
-      <form className={cn("flex flex-col gap-6", className)} {...props} onSubmit={handleSubmit}>
+      <form className={cn("flex flex-col gap-6", className)} {...props}>
         <div className="flex flex-col items-center gap-2 text-center">
           <div className="pb-4">
             <Image
@@ -70,8 +43,6 @@ export function LoginForm({
               id="email"
               type="email"
               placeholder="m@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
@@ -88,8 +59,6 @@ export function LoginForm({
             <Input
               id="password"
               type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
               required
             />
           </div>
