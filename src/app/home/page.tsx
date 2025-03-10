@@ -213,21 +213,21 @@ export default function HomePage() {
                     <div className="animate-spin rounded-full h-8 w-8 border-2 border-blue-500 border-t-transparent" />
                   </div>
                 ) : subjects.length > 0 ? (
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                     {subjects.map((subj) => (
                       <button
                         key={subj.id}
                         onClick={() => setSubject(subj.id)}
-                        className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-800 to-gray-900 p-6 hover:from-blue-900 hover:to-blue-950 transition-all duration-300 border border-white/5 hover:border-blue-500/30 hover:scale-[1.02] ${
+                        className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-800 to-gray-900 p-4 sm:p-6 hover:from-blue-900 hover:to-blue-950 transition-all duration-300 border border-white/5 hover:border-blue-500/30 hover:scale-[1.02] ${
                           subject === subj.id
                             ? "ring-2 ring-blue-500 from-blue-900 to-blue-950 scale-[1.02]"
                             : ""
                         }`}
                       >
                         <div className="relative z-10">
-                          <div className="text-4xl mb-4 transform transition-transform duration-300 group-hover:scale-110">{subj.icon}</div>
-                          <h3 className="text-lg font-medium text-white mb-1">{subj.name}</h3>
-                          <p className="text-sm text-blue-200/60">AI-Powered Practice</p>
+                          <div className="text-3xl sm:text-4xl mb-3 sm:mb-4 transform transition-transform duration-300 group-hover:scale-110">{subj.icon}</div>
+                          <h3 className="text-base sm:text-lg font-medium text-white mb-1">{subj.name}</h3>
+                          <p className="text-xs sm:text-sm text-blue-200/60">AI-Powered Practice</p>
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                       </button>
@@ -241,8 +241,8 @@ export default function HomePage() {
               </div>
             )}
 
-            {/* Quick Stats - Always visible */}
-            <div className="grid grid-cols-3 gap-4 animate-in fade-in slide-in-from-bottom duration-1000">
+            {/* Quick Stats - Only visible on desktop */}
+            <div className="hidden lg:grid grid-cols-3 gap-4 animate-in fade-in slide-in-from-bottom duration-1000">
               <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10 transition-all duration-300 hover:border-blue-500/30 hover:bg-white/[0.075]">
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-lg bg-green-500/10">
@@ -282,7 +282,7 @@ export default function HomePage() {
           {/* Right Column - Start Button */}
           {subject && (
             <div className="lg:sticky lg:top-8 animate-in fade-in slide-in-from-right duration-700">
-              <div className="bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 overflow-hidden transition-all duration-300 hover:border-blue-500/30">
+              <div className="bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 transition-all duration-300 hover:border-blue-500/30 hover:bg-white/[0.075]">
                 <div className="p-8">
                   <h2 className="text-xl font-semibold mb-8 text-white">Ready to Begin?</h2>
                   <div className="space-y-6">

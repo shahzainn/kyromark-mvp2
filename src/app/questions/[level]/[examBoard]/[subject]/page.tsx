@@ -314,20 +314,23 @@ export default function QuestionsPage() {
     }
   };
 
-  const timeWarning = timeSpent > (totalTimeAllowed * 0.8); // Warning at 80% of time used
-  const isWordCountInRange = wordCount >= 150 && wordCount <= 200;
+  // Update timer calculation
+  const timeLeft = Math.max(0, totalTimeAllowed - timeSpent);
+  const timeWarning = timeSpent > (totalTimeAllowed * 0.8);
 
-  const getTimerColor = (timeLeft: number) => {
-    if (timeLeft <= totalTimeAllowed * 0.25) return 'bg-red-500/10 text-red-400';
-    if (timeLeft <= totalTimeAllowed * 0.5) return 'bg-orange-500/10 text-orange-400';
-    if (timeLeft <= totalTimeAllowed * 0.75) return 'bg-amber-500/10 text-amber-400';
+  const getTimerColor = (timeSpent: number) => {
+    const percentageUsed = (timeSpent / totalTimeAllowed) * 100;
+    if (percentageUsed >= 75) return 'bg-red-500/10 text-red-400';
+    if (percentageUsed >= 50) return 'bg-orange-500/10 text-orange-400';
+    if (percentageUsed >= 25) return 'bg-amber-500/10 text-amber-400';
     return 'bg-white/5 text-gray-300';
   };
 
-  const getTimerBarColor = (timeLeft: number) => {
-    if (timeLeft <= totalTimeAllowed * 0.25) return 'bg-red-500';
-    if (timeLeft <= totalTimeAllowed * 0.5) return 'bg-orange-500';
-    if (timeLeft <= totalTimeAllowed * 0.75) return 'bg-amber-500';
+  const getTimerBarColor = (timeSpent: number) => {
+    const percentageUsed = (timeSpent / totalTimeAllowed) * 100;
+    if (percentageUsed >= 75) return 'bg-red-500';
+    if (percentageUsed >= 50) return 'bg-orange-500';
+    if (percentageUsed >= 25) return 'bg-amber-500';
     return 'bg-blue-500';
   };
 
@@ -433,7 +436,7 @@ export default function QuestionsPage() {
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-blue-950">
       <Toaster />
       {/* Header */}
-      <div className="bg-white/5 backdrop-blur-sm border-b border-white/10 sticky top-0 z-50">
+      <div className="bg-white/5 sm:backdrop-blur-sm border-b border-white/10 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-3">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4 w-full sm:w-auto">
@@ -454,12 +457,12 @@ export default function QuestionsPage() {
                 className="h-[22px] w-auto opacity-90 hover:opacity-100 transition-opacity duration-300"
               />
             </div>
-            <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+            <div className="hidden sm:flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
               <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm transition-all duration-300 ${
-                getTimerColor(totalTimeAllowed - timeSpent)
+                getTimerColor(timeSpent)
               }`}>
                 <Timer className="h-3.5 w-3.5" />
-                <span className="font-medium tabular-nums">{formatTime(totalTimeAllowed - timeSpent)}</span>
+                <span className="font-medium tabular-nums">{formatTime(timeLeft)}</span>
               </div>
             </div>
           </div>
@@ -468,37 +471,39 @@ export default function QuestionsPage() {
 
       <main className="container mx-auto px-4 py-6">
         <div className="max-w-6xl mx-auto">
-          {/* Navigation Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-400 mb-4 animate-in fade-in slide-in-from-left duration-500 overflow-x-auto pb-2">
-            <span>{params.level.toLowerCase() === 'alevel' ? 'A Level' : params.level}</span>
-            <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" />
-            <span>{params.examBoard.charAt(0).toUpperCase() + params.examBoard.slice(1).toLowerCase()}</span>
-            <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" />
-            <span className="text-gray-200 font-medium whitespace-nowrap">
-              {params.subject.split("-").map(word => 
-                word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-              ).join(" ")}
-            </span>
-            {selectedTopic && (
-              <>
-                <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" />
-                <span className="text-blue-400 font-medium whitespace-nowrap">
-                  {selectedTopic}
-                </span>
-              </>
-            )}
+          {/* Navigation Breadcrumb - Make it scrollable on mobile */}
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-400 mb-4 animate-in fade-in slide-in-from-left duration-500 overflow-x-auto pb-2 no-scrollbar">
+            <div className="flex items-center gap-2 flex-nowrap min-w-max">
+              <span>{params.level.toLowerCase() === 'alevel' ? 'A Level' : params.level}</span>
+              <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" />
+              <span>{params.examBoard.charAt(0).toUpperCase() + params.examBoard.slice(1).toLowerCase()}</span>
+              <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" />
+              <span className="text-gray-200 font-medium whitespace-nowrap">
+                {params.subject.split("-").map(word => 
+                  word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                ).join(" ")}
+              </span>
+              {selectedTopic && (
+                <>
+                  <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" />
+                  <span className="text-blue-400 font-medium whitespace-nowrap">
+                    {selectedTopic}
+                  </span>
+                </>
+              )}
+            </div>
           </div>
 
           {!selectedTopic ? (
-            // Simplified Topic Selection View
+            // Topic Selection View - Improve mobile layout
             <div className="space-y-6">
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-6">
-                <div className="flex items-center justify-between mb-8">
+              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-0 mb-6 sm:mb-8">
                   <div>
                     <h2 className="text-xl font-semibold text-white mb-2">Topic Selection</h2>
-                    <p className="text-gray-400">Choose a topic to practice questions from {params.subject.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ')}</p>
+                    <p className="text-gray-400 text-sm sm:text-base">Choose a topic to practice questions from {params.subject.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ')}</p>
                   </div>
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 text-sm">
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 text-sm self-start sm:self-center">
                     <BookOpen className="h-4 w-4" />
                     <span>{topics.length} Topics</span>
                   </div>
@@ -509,8 +514,8 @@ export default function QuestionsPage() {
                     <div className="animate-spin rounded-full h-8 w-8 border-2 border-blue-500 border-t-transparent" />
                   </div>
                 ) : topics.length > 0 ? (
-                  <ScrollArea className="h-[400px] pr-4">
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <ScrollArea className="h-[400px] sm:h-[500px] pr-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                       {topics.map((topicItem) => (
                         <button
                           key={topicItem.id}
@@ -526,7 +531,7 @@ export default function QuestionsPage() {
                                 <h4 className="font-medium text-sm text-gray-200 group-hover:text-white transition-colors truncate">
                                   {topicItem.topic}
                                 </h4>
-                                <div className="absolute left-0 right-0 -top-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 pointer-events-none">
+                                <div className="absolute left-0 right-0 -top-2 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 pointer-events-none z-10">
                                   <div className="bg-gray-900/95 text-white text-sm font-medium p-2 rounded-lg shadow-xl whitespace-normal break-words">
                                     {topicItem.topic}
                                   </div>
@@ -605,9 +610,9 @@ export default function QuestionsPage() {
                           <div className="flex items-center justify-between">
                             <label className="block text-sm font-medium text-gray-200">Your Answer</label>
                             <div className={`text-xs font-medium ${
-                              isWordCountInRange ? 'text-green-400' : 'text-gray-400'
+                              wordCount >= 150 && wordCount <= 200 ? 'text-green-400' : 'text-gray-400'
                             }`}>
-                              {wordCount} words {isWordCountInRange && <CheckCircle className="inline h-3 w-3 ml-1" />}
+                              {wordCount} words {wordCount >= 150 && wordCount <= 200 && <CheckCircle className="inline h-3 w-3 ml-1" />}
                             </div>
                           </div>
                           <Textarea
@@ -654,12 +659,12 @@ export default function QuestionsPage() {
                     <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 sm:p-6 shadow-lg animate-in fade-in slide-in-from-bottom duration-500">
                       <div className="space-y-8">
                         {/* Mark Overview */}
-                        <div className="flex items-start justify-between">
+                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 sm:gap-0">
                           <div>
                             <h2 className="text-2xl font-semibold text-white mb-2">Your Result</h2>
                             <p className="text-blue-100/80">Here&apos;s how your answer performed</p>
                           </div>
-                          <div className="flex flex-col items-end">
+                          <div className="flex flex-col items-start sm:items-end">
                             <div className="text-3xl font-bold text-white">
                               {feedback?.mark}/{feedback?.totalMarks}
                             </div>
@@ -774,13 +779,13 @@ export default function QuestionsPage() {
                           <div>
                             <div className="flex justify-between text-xs text-gray-400 mb-1.5">
                               <span>Time Remaining</span>
-                              <span className={getTimerColor(totalTimeAllowed - timeSpent).replace('bg-', 'text-')}>
-                                {formatTime(totalTimeAllowed - timeSpent)}
+                              <span className={getTimerColor(timeSpent).replace('bg-', 'text-')}>
+                                {formatTime(timeLeft)}
                               </span>
                             </div>
                             <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
                               <div 
-                                className={`h-full transition-all duration-300 rounded-full ${getTimerBarColor(totalTimeAllowed - timeSpent)}`}
+                                className={`h-full transition-all duration-300 rounded-full ${getTimerBarColor(timeSpent)}`}
                                 style={{ width: `${Math.max(0, 100 - (timeSpent / totalTimeAllowed) * 100)}%` }}
                               />
                             </div>
