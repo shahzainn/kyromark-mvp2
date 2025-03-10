@@ -657,7 +657,7 @@ export default function QuestionsPage() {
                         <div className="flex items-start justify-between">
                           <div>
                             <h2 className="text-2xl font-semibold text-white mb-2">Your Result</h2>
-                            <p className="text-blue-100/80">Here's how your answer performed</p>
+                            <p className="text-blue-100/80">Here&apos;s how your answer performed</p>
                           </div>
                           <div className="flex flex-col items-end">
                             <div className="text-3xl font-bold text-white">
