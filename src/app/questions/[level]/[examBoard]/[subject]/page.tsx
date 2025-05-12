@@ -197,41 +197,79 @@ export default function QuestionsPage() {
   const [questions, setQuestions] = useState<QuestionType[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState<QuestionType | null>(null);
+  const [displaySubjectName, setDisplaySubjectName] = useState<string>("");
 
-  // Update the topic fetching effect to include IDs
+  // Slugification function (should match the one on the home page)
+  const createSubjectSlug = (subjectName: string): string => {
+    return subjectName
+      .toLowerCase()
+      .replace(/\\s+/g, '-')      // 1. Replace spaces with hyphens
+      .replace(/[^a-z0-9-]+/g, '') // 2. Remove invalid characters
+      .replace(/-+/g, '-');      // 3. Collapse consecutive hyphens
+  };
+
+  // Update the topic fetching effect to find the correct subject name first
   useEffect(() => {
-    async function fetchTopics() {
+    async function fetchCorrectSubjectAndTopics() {
+      setIsLoading(true);
+      let actualSubjectName = "";
+      
       try {
         const combinedLevel = `${params.examBoard.toUpperCase()} ${params.level.toLowerCase() === 'alevel' ? 'A Level' : params.level.toUpperCase()}`;
+        const subjectSlugFromUrl = params.subject;
         
-        const { data, error } = await supabase
+        // 1. Fetch unique subject names for the level/board
+        const { data: subjectData, error: subjectError } = await supabase
+          .from('subject_offering')
+          .select('subject')
+          .eq('level', combinedLevel)
+          .limit(500); // Adjust limit if needed
+
+        if (subjectError) throw subjectError;
+
+        // 2. Find the subject whose slug matches the URL slug
+        const uniqueSubjects = [...new Set(subjectData.map(item => item.subject))];
+        for (const subjectName of uniqueSubjects) {
+          if (createSubjectSlug(subjectName) === subjectSlugFromUrl) {
+            actualSubjectName = subjectName;
+            break;
+          }
+        }
+
+        if (!actualSubjectName) {
+          throw new Error(`Could not find a subject matching slug: ${subjectSlugFromUrl}`);
+        }
+        
+        setDisplaySubjectName(actualSubjectName); // Store for display
+
+        // 3. Fetch topics using the correct subject name
+        const { data: topicData, error: topicError } = await supabase
           .from('subject_offering')
           .select('id, topic')
           .eq('level', combinedLevel)
-          .eq('subject', params.subject.split('-').map(word => 
-            word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-          ).join(' '))
+          .eq('subject', actualSubjectName) // Use the found name
           .order('topic');
 
-        if (error) {
-          throw error;
-        }
+        if (topicError) throw topicError;
 
-        setTopics(data);
+        setTopics(topicData);
+
       } catch (error: any) {
-        console.error('Error fetching topics:', error);
+        console.error('Error fetching subject/topics:', error);
         toast({
-          title: "Error Loading Topics",
-          description: "Failed to load topics. Please try again later.",
+          title: "Error Loading Data",
+          description: error.message || "Failed to load subject or topics. Please try again later.",
           variant: "destructive",
         });
+        setTopics([]); // Clear topics on error
+        setDisplaySubjectName("Error"); // Indicate error in display
       } finally {
         setIsLoading(false);
       }
     }
 
-    fetchTopics();
-  }, [params.level, params.examBoard, params.subject, toast]);
+    fetchCorrectSubjectAndTopics();
+  }, [params.level, params.examBoard, params.subject, toast]); // Dependencies remain the same
 
   // Calculate total time based on marks (1 minute per mark)
   const totalTimeAllowed = currentQuestion ? currentQuestion.mark * 60 : 0;
@@ -474,14 +512,12 @@ export default function QuestionsPage() {
           {/* Navigation Breadcrumb - Make it scrollable on mobile */}
           <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-400 mb-4 animate-in fade-in slide-in-from-left duration-500 overflow-x-auto pb-2 no-scrollbar">
             <div className="flex items-center gap-2 flex-nowrap min-w-max">
-              <span>{params.level.toLowerCase() === 'alevel' ? 'A Level' : params.level}</span>
+              <span>{params.level.toUpperCase()}</span>
               <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" />
-              <span>{params.examBoard.charAt(0).toUpperCase() + params.examBoard.slice(1).toLowerCase()}</span>
+              <span>{params.examBoard.toUpperCase()}</span>
               <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" />
               <span className="text-gray-200 font-medium whitespace-nowrap">
-                {params.subject.split("-").map(word => 
-                  word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-                ).join(" ")}
+                {displaySubjectName}
               </span>
               {selectedTopic && (
                 <>
@@ -501,7 +537,7 @@ export default function QuestionsPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-0 mb-6 sm:mb-8">
                   <div>
                     <h2 className="text-xl font-semibold text-white mb-2">Topic Selection</h2>
-                    <p className="text-gray-400 text-sm sm:text-base">Choose a topic to practice questions from {params.subject.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ')}</p>
+                    <p className="text-gray-400 text-sm sm:text-base">Choose a topic to practice questions from {displaySubjectName}</p>
                   </div>
                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 text-sm self-start sm:self-center">
                     <BookOpen className="h-4 w-4" />
@@ -569,8 +605,7 @@ export default function QuestionsPage() {
                       AI-Powered
                     </div>
                     <div className="text-sm text-gray-300 font-medium">
-                      {params.examBoard.charAt(0).toUpperCase() + params.examBoard.slice(1).toLowerCase()} {' '}
-                      {params.level.toLowerCase() === 'alevel' ? 'A Level' : params.level}
+                      {selectedTopic || "Topic"}
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 text-sm text-gray-400">
